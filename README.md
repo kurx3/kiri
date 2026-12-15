@@ -7,6 +7,8 @@
 
 <p align="center"><b>A lightweight, modern, sleek and fast GUI for scripting.</b></p>
 
+<p align="center"><a href="https://kurx3.github.io/kiri/"><b>Documentation</b></a></p>
+
 <p align="center">
   <img src="assets/preview.webp" alt="The Kiri menu: a sidebar with tabs, and rows with toggles, a slider and a dropdown" width="720">
 </p>
@@ -67,7 +69,7 @@ Window:SettingsTab()
 
 Press **End** to show or hide the menu. Press **Insert** to open it and release the cursor in games that lock the mouse. Running the script again replaces the existing menu.
 
-A complete script that uses every control is included in [`example.lua`](example.lua).
+A complete script that uses every control is included in [`example.lua`](example.lua). Every option is covered in the [documentation](https://kurx3.github.io/kiri/).
 
 ## Quick reference
 
