@@ -1,0 +1,24 @@
+Kiri GUI License
+
+Copyright (c) 2026 kurx3. All rights reserved.
+
+Permission is granted, free of charge, to any person to use Kiri GUI
+("the Software") in their own scripts, including scripts that are shared
+or published, on the following conditions:
+
+1. Load the Software from its official source
+   (https://github.com/kurx3/kiri) or keep this notice with any copy
+   of it that is included in a script.
+
+2. Do not re-upload, sell or redistribute the Software, or a modified
+   version of it, as a standalone library.
+
+3. Do not remove the copyright notice or present the Software, in whole
+   or in part, as your own work.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHOR BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN
+ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION
+WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
