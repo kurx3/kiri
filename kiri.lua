@@ -1497,8 +1497,7 @@ local function paintWindow()
     local x, y, a = place()
     local w, h = Win.w, visibleHeight()
     begin(Win, a)
-    for i = 1, 3 do rect(x - i * 4, y - i * 3 + 5, w + i * 8, h + i * 7, T.Black, 12 + i * 4, 99 + i, 0.14) end
-    rect(x, y, w, h, T.Bg, 11, 103) ring(x, y, w, h, T.Line, 11, 104)
+    rect(x, y, w, h, T.Bg, 11, 103)
     zone(Act.bg, x, y, w, h) zone(Act.head, x, y, w, HEAD)
     rect(x + 1, y + HEAD - 1, w - 2, 1, T.Line, 0, 105, clamp((h - HEAD) / 20, 0, 1))
     if h > HEAD + 30 then rect(x + Win.side, y + HEAD, 1, h - HEAD - 1, T.Line, 0, 105) end
@@ -1638,7 +1637,6 @@ local function paintPop()
     local y = Pop.up and Pop.y + Pop.h - h or Pop.y
     begin(Pop, clamp(g * 2, 0, 1), y, y + h)
     Ct, Cb = -1e5, 1e5
-    rect(Pop.x - 4, y - 2, Pop.w + 8, h + 9, T.Black, 12, 199, 0.22)
     rect(Pop.x, y, Pop.w, h, T.Card, 9, 200) ring(Pop.x, y, Pop.w, h, T.Line, 9, 201)
     zone(Act.veil, Pop.x, y, Pop.w, h)
     Ct, Cb = y + 2, y + h - 2
@@ -1713,7 +1711,6 @@ local function paintToast(t)
     local y = vh - 18 - t.h - t.off.v + sin(clamp(g, 0, 1) * 3.1416) * 12
     begin(t, clamp(g * 1.3, 0, 1))
     local col = t.kind == "Success" and T.Ok or (t.kind == "Warning" and T.Warn or (t.kind == "Error" and T.Err or T.Accent))
-    rect(x - 4, y - 2, w + 8, t.h + 9, T.Black, 12, 399, 0.2)
     rect(x, y, w, t.h, mix(T.Card, T.CardHi, t.act.hov.v), 9, 400) ring(x, y, w, t.h, T.Line, 9, 401)
     circle(x + 17, y + 18, 3.5, col, 402, 1, true)
     text(fit(t.title, w - 44, 13, true), x + 28, y + 18, 13, T.Text, 402, 1, true)
