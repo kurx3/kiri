@@ -1,5 +1,7 @@
 --[[
-    Kiri - a lightweight drawn menu for scripts
+    Kiri GUI by kurx3 - a lightweight drawn menu for scripts
+    https://github.com/kurx3/kiri
+    MIT License, Copyright (c) 2026 kurx3. Keep this notice in copies.
 
         local Kiri   = loadstring(readfile("kiri.lua"))() or _G.Kiri
         local Window = Kiri:CreateWindow("Kiri Hub", "v1.0")
