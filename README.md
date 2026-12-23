@@ -10,8 +10,10 @@
 <p align="center"><a href="https://kiridocs.pages.dev/"><b>Documentation</b></a></p>
 
 <p align="center">
-  <img src="assets/preview.webp" alt="The Kiri menu: a sidebar with tabs, and rows with toggles, a slider and a dropdown" width="720">
+  <img src="assets/preview.webp" alt="The Kiri menu: Main, Visuals and Settings tabs, with toggles, a slider, a dropdown and a keybind" width="720">
 </p>
+
+<p align="center">Try this menu in your browser and copy its code from the <a href="https://kiridocs.pages.dev/#quick">Quick start</a>.</p>
 
 ## Features
 

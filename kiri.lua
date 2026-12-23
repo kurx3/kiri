@@ -425,9 +425,12 @@ for i = 0, 9 do Typed[48 + i] = tostring(i) .. (")!@#$%^&*("):sub(i + 1, i + 1) 
 local TypeScan = { 8, 46, 37, 39, 36, 35, 13, 27 }
 for code in pairs(Typed) do TypeScan[#TypeScan + 1] = code end
 
+-- A Windows virtual-key code is a whole number from 1 to 254; anything else (from a damaged config) is no key.
+local function vkOk(n) n = tonumber(n) return n and n >= 1 and n <= 254 and n % 1 == 0 and n or nil end
+local MODES = { Toggle = true, Hold = true, Always = true }
 local function toVK(k)
     if k == nil or k == false or k == "" or k == "None" then return nil end
-    if type(k) == "number" then return k end
+    if type(k) == "number" then return vkOk(k) end
     if type(k) ~= "string" then local ok, n = pcall(function() return k.Name end) k = ok and n or tostring(k) end
     k = k:gsub("^Enum%.KeyCode%.", ""):gsub("%s", "")
     return VK[k:lower()]
@@ -854,7 +857,7 @@ Kind.Slider = {
         el.bar = { o = el, el = el, hov = spring(0, SNAP, el), down = function() at(S.mx) end, drag = function() at(S.mx) end, up = function() to(el.pull, 0) end }
     end,
     set = function(el, v)
-        v = tonumber(v) if not v then return end
+        v = tonumber(v) if not v or v ~= v then return end
         local q = 10 ^ el.dec
         v = clamp(floor(v * q + 0.5) / q, el.lo, el.hi)
         if v == el._v then return end
@@ -2013,7 +2016,7 @@ function Kiri:CreateWindow(a, b)
     Win.blockInput = c.BlockInput ~= false
     if c.Accent then Custom = c.Accent end
     applyTheme(Palettes[c.Theme or ""] and c.Theme or "Dusk")
-    Kiri.Folder = c.Folder or c.ConfigName or Kiri.Folder or "Kiri"
+    Kiri:SetFolder(c.Folder or c.ConfigName or Kiri.Folder or "Kiri")
     S.now = clock()
     S.vpAt = -10
     local vw, vh = viewport()
@@ -2063,9 +2066,21 @@ function Kiri:Stats() return { Objects = S.objects, Writes = S.writes, Paints = 
 
 local function esc(s) return (tostring(s):gsub("[%%\t\r\n,]", function(c) return string.format("%%%02X", c:byte()) end)) end
 local function unesc(s) return (s:gsub("%%(%x%x)", function(h) return string.char(tonumber(h, 16)) end)) end
-local function path(name) return Kiri.Folder .. "/" .. tostring(name):gsub("[^%w_%- ]", "_") .. ".cfg" end
+-- Names are reduced to letters, digits, _ - and spaces, so a config can never point outside its folder.
+local RESERVED = { CON = true, PRN = true, AUX = true, NUL = true }
+local function path(name)
+    local n = Kiri.CleanName(name):sub(1, 64)
+    local u = n:upper()
+    if n == "" or RESERVED[u] or u:match("^COM%d$") or u:match("^LPT%d$") then n = "_" .. n end
+    return Kiri.Folder .. "/" .. n .. ".cfg"
+end
 Kiri.Ignore = {}
-function Kiri:SetFolder(name) Kiri.Folder = name return self end
+-- Folder may hold subfolders (a/b) but no dots, drive letters or leading slashes, so it stays in the workspace.
+function Kiri:SetFolder(name)
+    local f = tostring(name or "Kiri"):gsub("\\", "/"):gsub("[^%w_%- /]", "_"):gsub("/+", "/"):gsub("^[/%s]+", ""):gsub("[/%s]+$", "")
+    Kiri.Folder = f ~= "" and f or "Kiri"
+    return self
+end
 function Kiri:SetIgnoreIndexes(list) for _, id in ipairs(list) do Kiri.Ignore[id] = true end return self end
 function Kiri:Export()
     local out = {}
@@ -2098,11 +2113,11 @@ function Kiri:Import(data)
             local k = el.kind
             if k == "Toggle" then
                 el:SetValue(part[1] == "1")
-                if el.keybind and part[2] then local vk = tonumber(part[2]) el.keybind.vk = vk ~= 0 and vk or nil el.keybind.mode = part[3] or "Toggle" el.keybind.down = true el.dirty = true end
+                if el.keybind and part[2] then el.keybind.vk = vkOk(part[2]) el.keybind.mode = MODES[part[3]] and part[3] or "Toggle" el.keybind.down = true el.dirty = true end
             elseif k == "Slider" then el:SetValue(tonumber(part[1]))
             elseif k == "Input" then el:SetValue(unesc(s))
-            elseif k == "Keybind" then local vk = tonumber(part[1]) el:SetValue({ vk ~= 0 and vk or false, part[2] })
-            elseif k == "ColorPicker" then if part[2] then el.alpha = tonumber(part[2]) end el:SetValue(part[1])
+            elseif k == "Keybind" then el:SetValue({ vkOk(part[1]) or false, MODES[part[2]] and part[2] or nil })
+            elseif k == "ColorPicker" then local a = tonumber(part[2]) if a and a == a then el.alpha = clamp(a, 0, 1) end el:SetValue(part[1])
             elseif k == "Dropdown" then
                 local want, set, one = {}, {}, nil
                 for _, p in ipairs(part) do if p ~= "" then want[unesc(p)] = true end end

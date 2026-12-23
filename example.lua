@@ -30,7 +30,6 @@ More:AddDropdown({ Id = "targets", Title = "Targets", Multi = true, Values = { "
 end })
 More:AddKeybind({ Id = "dash", Title = "Dash", Default = "Q", Mode = "Hold", Callback = function(held) print("Dash:", held) end })
 More:AddInput({ Id = "name", Title = "Display name", Placeholder = "type here", Callback = function(text) print("Name:", text) end })
-More:AddColorPicker({ Id = "espcolor", Title = "ESP colour", Default = Color3.fromRGB(167, 139, 250), Callback = function(c) print(c.R, c.G, c.B) end })
 More:AddSlider({ Id = "smooth", Title = "Smoothing", Description = "Higher is slower", Min = 0, Max = 1, Default = 0.35, Rounding = 2 })
 
 Window:Section("Other")
@@ -38,6 +37,7 @@ local Visuals = Window:Tab("Visuals", "eye")
 Visuals:Toggle("Boxes", true, { Id = "boxes" })
 Visuals:Toggle("Names", true, { Id = "names" })
 Visuals:Toggle("Tracers", false, { Id = "tracers" })
+Visuals:AddColorPicker({ Id = "espcolor", Title = "ESP colour", Default = Color3.fromRGB(167, 139, 250), Callback = function(c) print(c.R, c.G, c.B) end })
 Visuals:Slider("Max distance", 50, 2000, 600, { Id = "dist", Suffix = " st" })
 
 Window:SettingsTab()        -- theme, accent, menu key, configs, unload
